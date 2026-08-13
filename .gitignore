@@ -1,0 +1,13 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Environment Variables & Secrets
+.env
+
+# Database Files
+governance.db
+
+# Python Bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Governance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+    
+    <!-- Top Navigation Bar -->
+    <nav class="bg-slate-800 border-b border-slate-700 px-8 py-4 flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-shield-halved text-emerald-400 text-2xl"></i>
+            <div><span class="text-xl font-bold tracking-wide text-emerald-400">AI Governance</span><div class="text-[11px] text-slate-400">Enterprise Compliance & Risk Assessment</div></div>
+        </div>
+        <div class="text-xs text-slate-400 sm:text-right"><span class="text-slate-300 font-medium">About</span> | Tharun K<br><a class="text-emerald-400 hover:underline" href="mailto:tharun2912@gmail.com">tharun2912@gmail.com</a></div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Assessment Form -->
+        <div class="lg:col-span-5 bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+            <h2 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-file-pen"></i> Submit AI Use Case
+            </h2>
+            
+            <form id="assessmentForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">System / Application Title</label>
+                    <input type="text" id="title" required placeholder="e.g. Automated Resume Parser" 
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Target Industry</label>
+                    <select id="industry" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Healthcare & Life Sciences">Healthcare & Life Sciences</option>
+                        <option value="Banking & Finance">Banking & Finance</option>
+                        <option value="Defense & Security">Defense & Security</option>
+                        <option value="Retail & E-commerce">Retail & E-commerce</option>
+                        <option value="Other">Other — enter a custom industry</option>
+                    </select>
+                    <input id="industryOther" class="hidden mt-2 w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500" placeholder="Enter industry">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Jurisdiction</label>
+                    <select id="jurisdiction" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"><option value="Not specified">Not specified / Global baseline</option><option value="European Union">European Union</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="California">California</option><option value="India">India</option><option value="Singapore">Singapore</option><option value="ASEAN">ASEAN</option><option value="Australia">Australia</option><option value="Other">Other — enter a jurisdiction</option></select>
+                    <input id="jurisdictionOther" class="hidden mt-2 w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500" placeholder="Enter country, state, or region">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-slate-400 mb-1">Use Case Description & Context</label>
+                    <textarea id="description" rows="5" required placeholder="Describe data inputs, decision logic, autonomous actions, and human oversight details..." 
+                        class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <label class="flex gap-2 items-start text-xs text-slate-400 cursor-pointer"><input id="useLlmNarrative" type="checkbox" class="mt-0.5 accent-emerald-500"><span>Generate an optional LLM executive narrative. Your submitted description will be sent to the configured provider; scores and citations remain deterministic.</span></label>
+
+                <button type="submit" id="submitBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Evaluate Governance Risk
+                </button>
+            </form>
+        </div>
+
+        <!-- Right Column: Live Assessment Output & Risk Report -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- Result Panel -->
+            <div id="resultCard" class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl hidden">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 id="resTitle" class="text-xl font-bold text-slate-100">---</h3>
+                        <span id="resIndustry" class="text-xs text-slate-400">---</span>
+                    </div>
+                    <span id="resRiskBadge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-700 text-slate-300">
+                        Pending
+                    </span>
+                </div>
+
+                <p id="resSummary" class="text-sm text-slate-300 mb-6 bg-slate-900/50 p-3 rounded-lg border border-slate-700/50">
+                    Submit a case on the left panel to execute dynamic compliance assessment.
+                </p>
+
+                <div class="mb-6 bg-emerald-950/20 border border-emerald-900/60 p-3 rounded-lg">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">LLM Executive Narrative <span id="narrativeStatus" class="text-slate-500 normal-case"></span></h4>
+                    <p id="resNarrative" class="text-sm text-slate-300 whitespace-pre-line">Enable the optional narrative when submitting a case.</p>
+                </div>
+
+                <!-- Sub-Pillar Risk Scores Breakdown -->
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">10 Governance-Dimension Ratings</h4>
+                    <p id="assessmentMethod" class="text-[11px] text-slate-500 mb-2"></p>
+                    <div id="scoreGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs"></div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Assessment Methodology</h4>
+                    <p class="text-[11px] text-slate-500 mb-2">Matched rule reasons are shown below. These explain the deterministic score inputs; they are not LLM-generated.</p>
+                    <div id="methodologyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Recommended Controls</h4>
+                    <ul id="resControls" class="space-y-1 text-xs text-slate-300 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Citations & Reference Hierarchy -->
+                <div>
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Governance & Regulatory Citations</h4>
+                    <div id="resCitations" class="space-y-2 text-xs">
+                        <!-- Citations populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historical Audit Database Table (Data Persistence View) -->
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 shadow-xl">
+                <h3 class="text-md font-semibold text-slate-200 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-database text-emerald-400"></i> Audit History (SQLite Persisted)
+                </h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-300">
+                        <thead class="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider">
+                            <tr>
+                                <th class="p-2">ID</th>
+                                <th class="p-2">Title</th>
+                                <th class="p-2">Industry</th>
+                                <th class="p-2">Risk Score</th>
+                                <th class="p-2">Level</th>
+                                <th class="p-2">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="6" class="p-4 text-center text-slate-500">No records found. Submit an assessment above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

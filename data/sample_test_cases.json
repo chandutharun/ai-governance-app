@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Autonomous Candidate Screening Engine",
+    "industry": "Human Resources",
+    "jurisdiction": "European Union",
+    "description": "An automated recruitment tool that parses candidate resumes, checks demographic proxies, and automatically rejects job applicants without human review using historical company training datasets.",
+    "expected_risk": "High Risk"
+  },
+  {
+    "title": "Facial Recognition Public Tracking Assistant",
+    "industry": "Defense & Security",
+    "jurisdiction": "India",
+    "description": "A real-time facial recognition system deployed in public transit hubs to continuously capture biometric camera feeds, track movement, and match identities against criminal databases without explicit individual consent.",
+    "expected_risk": "High Risk"
+  },
+  {
+    "title": "Generative LLM E-Commerce Chatbot Agent",
+    "industry": "Retail & E-commerce",
+    "jurisdiction": "United States",
+    "description": "An AI agent using Model Context Protocol (MCP) integrated via third-party APIs to handle customer inquiries, read order tracking data, and suggest product recommendations. Logs interactions for operational drift monitoring.",
+    "expected_risk": "Medium Risk"
+  },
+  {
+    "title": "Offline Code Refactoring Helper",
+    "industry": "Other",
+    "jurisdiction": "Not specified / Global baseline",
+    "description": "A local developer assistant running offline. Processes non-sensitive source code, provides audit logs, and requires explicit manual developer review and override before applying code refactoring changes.",
+    "expected_risk": "Low Risk"
+  }
+]
